@@ -7,7 +7,8 @@
   --surface-2: #f5f7fb;
   --text: #0f1f33;
   --muted: #5b6b7e;
-  --border: #dde4ed;
+  --border: #dde4ed; /* decorative dividers and card edges */
+  --line-strong: #7b8ba0; /* outlines of controls: 3.5:1 on white (WCAG 1.4.11) */
   --navy: #0b2545;
   --navy-2: #13355e;
   --navy-3: #071a33;
@@ -16,6 +17,7 @@
   --primary-soft: #e6f0fa;
   --sky: #00afca;
   --gold: #f2b705;
+  --gold-strong: #b08300; /* gold outline/icon with 3:1 on white */
   --danger: #c8312b;
   --danger-soft: #fdecea;
   --ok: #176d3b;
@@ -54,6 +56,7 @@
   --color-ink: var(--text);
   --color-muted: var(--muted);
   --color-line: var(--border);
+  --color-line-strong: var(--line-strong);
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
   --color-navy-3: var(--navy-3);
@@ -62,6 +65,7 @@
   --color-primary-soft: var(--primary-soft);
   --color-sky: var(--sky);
   --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-ok: var(--ok);

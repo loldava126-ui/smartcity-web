@@ -157,7 +157,7 @@ export function NewDefectForm() {
           <input id="photo" type="file" accept="image/*" onChange={onFile} className="peer sr-only" {...a11y("photo")} />
           <label
             htmlFor="photo"
-            className="flex cursor-pointer flex-col items-center gap-2 rounded-card border-2 border-dashed border-[#a9bdd3] p-6 text-center transition peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary hover:border-primary hover:bg-primary-soft"
+            className="flex cursor-pointer flex-col items-center gap-2 rounded-card border-2 border-dashed border-line-strong p-6 text-center transition peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary hover:border-primary hover:bg-primary-soft"
           >
             <span className="grid size-14 place-items-center rounded-full bg-primary text-white shadow-[0_10px_24px_rgb(11_92_173/0.35)]">
               <Icon name="camera" size={28} />
@@ -291,7 +291,7 @@ export function NewDefectForm() {
                 />
                 <label
                   htmlFor={`sev-${n}`}
-                  className="block cursor-pointer rounded-ctl border border-[#c8d1dc] bg-white py-2.5 text-center font-bold transition peer-checked:border-transparent peer-checked:bg-[var(--c)] peer-checked:shadow-md peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary hover:-translate-y-0.5 hover:border-primary"
+                  className="block cursor-pointer rounded-ctl border border-line-strong bg-white py-2.5 text-center font-bold transition peer-checked:border-transparent peer-checked:bg-[var(--c)] peer-checked:shadow-md peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary hover:-translate-y-0.5 hover:border-primary"
                   style={{ ["--c" as string]: SEVERITY_COLORS[n], color: severity === n && n === 5 ? "#fff" : undefined }}
                 >
                   {n}

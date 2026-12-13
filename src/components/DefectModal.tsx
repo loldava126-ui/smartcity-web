@@ -54,7 +54,7 @@ export function DefectModal({ defect: d, isFavorite, onClose, onToggleFavorite, 
             type="button"
             onClick={onClose}
             aria-label="Закрыть"
-            className="grid size-10 shrink-0 place-items-center rounded-ctl border border-line text-ink transition hover:bg-surface-2"
+            className="grid size-10 shrink-0 place-items-center rounded-ctl border border-line-strong text-ink transition hover:bg-surface-2"
           >
             <Icon name="close" />
           </button>
@@ -103,7 +103,7 @@ export function DefectModal({ defect: d, isFavorite, onClose, onToggleFavorite, 
               onClick={() => onToggleFavorite(d.id)}
               aria-pressed={isFavorite}
               className={`inline-flex min-h-11 items-center justify-center gap-2 justify-self-start rounded-ctl border px-4 font-semibold transition hover:bg-gold/15 ${
-                isFavorite ? "border-gold bg-gold/15 text-[#7a5a00]" : "border-line text-ink"
+                isFavorite ? "border-gold-strong bg-gold/15 text-[#7a5a00]" : "border-line-strong text-ink"
               }`}
             >
               <Icon name="star" filled={isFavorite} className="text-[#b08300]" />

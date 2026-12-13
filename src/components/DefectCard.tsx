@@ -40,7 +40,7 @@ export function DefectCard({ defect: d, isFavorite, onOpen, onToggleFavorite }: 
             aria-label={`${isFavorite ? "Убрать из наблюдения" : "В наблюдение"}: дефект №${d.id}`}
             title={isFavorite ? "Убрать из наблюдения" : "Добавить в наблюдение"}
             className={`grid size-10 shrink-0 place-items-center rounded-ctl border transition hover:bg-gold/15 ${
-              isFavorite ? "border-gold bg-gold/15 text-[#7a5a00]" : "border-line text-muted"
+              isFavorite ? "border-gold-strong bg-gold/15 text-[#7a5a00]" : "border-line-strong text-muted"
             }`}
           >
             <Icon name="star" filled={isFavorite} />
@@ -65,7 +65,7 @@ export function DefectCard({ defect: d, isFavorite, onOpen, onToggleFavorite }: 
         <button
           type="button"
           onClick={() => onOpen(d.id)}
-          className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-ctl border border-line bg-white px-4 font-semibold text-primary transition hover:border-primary hover:bg-primary-soft"
+          className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-ctl border border-line-strong bg-white px-4 font-semibold text-primary transition hover:border-primary hover:bg-primary-soft"
         >
           Подробнее <span className="sr-only">о дефекте №{d.id}</span>
         </button>
