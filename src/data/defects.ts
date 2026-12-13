@@ -27,7 +27,7 @@ export interface Defect {
 export const CITY = { name: "Петропавловск", region: "Северо-Казахстанская область", center: [54.8753, 69.1628] as [number, number] };
 
 // Fixed "today" of the demo dataset, so overdue counts are stable and SSR = client render.
-export const DEMO_TODAY = "2026-12-14";
+export const DEMO_TODAY = "2026-12-10";
 
 export const CATEGORY_NAMES: Record<Category, string> = {
   pothole: "Выбоина",
@@ -79,16 +79,16 @@ export function addDays(iso: string, days: number): string {
 }
 
 export const SEED_DEFECTS: Defect[] = [
-  { id: 1, category: "pothole", severity: 5, status: "in_progress", address: "ул. Конституции Казахстана, 28", lat: 54.8721, lng: 69.1452, createdAt: "2026-12-01", reportedBy: "Инспектор Петров", comment: "Глубокая выбоина на правой полосе, около 12 см.", aiDetected: true, brigade: "Бригада №1", dueDate: "2026-12-08", assignedAt: "2026-12-02" },
-  { id: 2, category: "alligator", severity: 3, status: "new", address: "ул. Интернациональная, 54", lat: 54.8782, lng: 69.1551, createdAt: "2026-12-12", reportedBy: "Инспектор Петров", comment: "Сетка трещин у пешеходного перехода.", aiDetected: true },
-  { id: 3, category: "long_crack", severity: 2, status: "assigned", address: "ул. Жамбыла, 112", lat: 54.8695, lng: 69.1713, createdAt: "2026-12-09", reportedBy: "Инспектор Ахметова", comment: "", aiDetected: true, brigade: "Бригада №2", dueDate: "2026-12-18", assignedAt: "2026-12-10" },
-  { id: 4, category: "pothole", severity: 4, status: "assigned", address: "ул. Букетова, 31", lat: 54.8836, lng: 69.1634, createdAt: "2026-12-05", reportedBy: "Инспектор Петров", comment: "Выбоина у остановки, скапливается вода.", aiDetected: true, brigade: "Бригада №3", dueDate: "2026-12-11", assignedAt: "2026-12-06" },
-  { id: 5, category: "trans_crack", severity: 2, status: "closed", address: "ул. Абая, 77", lat: 54.8749, lng: 69.1376, createdAt: "2026-11-20", reportedBy: "Инспектор Ахметова", comment: "", aiDetected: true, brigade: "Бригада №1", dueDate: "2026-11-27", assignedAt: "2026-11-21", closedAt: "2026-11-25" },
-  { id: 6, category: "other", severity: 3, status: "new", address: "ул. Пушкина, 15", lat: 54.8668, lng: 69.1587, createdAt: "2026-12-13", reportedBy: "Руководитель Смирнова", comment: "Просадка у бордюра, залита водой. ИИ не распознал — тип выбран вручную.", aiDetected: false },
-  { id: 7, category: "crack", severity: 1, status: "review", address: "ул. Ауэзова, 140", lat: 54.8903, lng: 69.1495, createdAt: "2026-11-28", reportedBy: "Инспектор Петров", comment: "", aiDetected: true, brigade: "Бригада №2", dueDate: "2026-12-12", assignedAt: "2026-11-29" },
-  { id: 8, category: "pothole", severity: 5, status: "new", address: "ул. Мира, 2", lat: 54.8617, lng: 69.1802, createdAt: "2026-12-14", reportedBy: "Инспектор Ахметова", comment: "Несколько выбоин подряд на въезде во двор.", aiDetected: true },
-  { id: 9, category: "alligator", severity: 4, status: "in_progress", address: "ул. Жумабаева, 96", lat: 54.8806, lng: 69.1789, createdAt: "2026-12-03", reportedBy: "Инспектор Петров", comment: "", aiDetected: true, brigade: "Бригада №3", dueDate: "2026-12-16", assignedAt: "2026-12-04" },
-  { id: 10, category: "other", severity: 2, status: "closed", address: "ул. Победы, 41", lat: 54.8724, lng: 69.1925, createdAt: "2026-11-15", reportedBy: "Инспектор Ахметова", comment: "Люк ниже уровня покрытия.", aiDetected: false, brigade: "Бригада №2", dueDate: "2026-11-22", assignedAt: "2026-11-16", closedAt: "2026-11-21" },
-  { id: 11, category: "long_crack", severity: 3, status: "new", address: "ул. Сутюшева, 58", lat: 54.8857, lng: 69.1392, createdAt: "2026-12-11", reportedBy: "Инспектор Петров", comment: "", aiDetected: true },
-  { id: 12, category: "pothole", severity: 3, status: "review", address: "ул. Шажимбаева, 19", lat: 54.8641, lng: 69.1491, createdAt: "2026-12-02", reportedBy: "Инспектор Ахметова", comment: "Заделана, ждёт приёмки.", aiDetected: true, brigade: "Бригада №1", dueDate: "2026-12-10", assignedAt: "2026-12-03" },
+  { id: 1, category: "pothole", severity: 5, status: "in_progress", address: "ул. Конституции Казахстана, 28", lat: 54.8721, lng: 69.1452, createdAt: "2026-11-27", reportedBy: "Инспектор Петров", comment: "Глубокая выбоина на правой полосе, около 12 см.", aiDetected: true, brigade: "Бригада №1", dueDate: "2026-12-04", assignedAt: "2026-11-28" },
+  { id: 2, category: "alligator", severity: 3, status: "new", address: "ул. Интернациональная, 54", lat: 54.8782, lng: 69.1551, createdAt: "2026-12-08", reportedBy: "Инспектор Петров", comment: "Сетка трещин у пешеходного перехода.", aiDetected: true },
+  { id: 3, category: "long_crack", severity: 2, status: "assigned", address: "ул. Жамбыла, 112", lat: 54.8695, lng: 69.1713, createdAt: "2026-12-05", reportedBy: "Инспектор Ахметова", comment: "", aiDetected: true, brigade: "Бригада №2", dueDate: "2026-12-14", assignedAt: "2026-12-06" },
+  { id: 4, category: "pothole", severity: 4, status: "assigned", address: "ул. Букетова, 31", lat: 54.8836, lng: 69.1634, createdAt: "2026-12-01", reportedBy: "Инспектор Петров", comment: "Выбоина у остановки, скапливается вода.", aiDetected: true, brigade: "Бригада №3", dueDate: "2026-12-07", assignedAt: "2026-12-02" },
+  { id: 5, category: "trans_crack", severity: 2, status: "closed", address: "ул. Абая, 77", lat: 54.8749, lng: 69.1376, createdAt: "2026-11-16", reportedBy: "Инспектор Ахметова", comment: "", aiDetected: true, brigade: "Бригада №1", dueDate: "2026-11-23", assignedAt: "2026-11-17", closedAt: "2026-11-21" },
+  { id: 6, category: "other", severity: 3, status: "new", address: "ул. Пушкина, 15", lat: 54.8668, lng: 69.1587, createdAt: "2026-12-09", reportedBy: "Руководитель Смирнова", comment: "Просадка у бордюра, залита водой. ИИ не распознал — тип выбран вручную.", aiDetected: false },
+  { id: 7, category: "crack", severity: 1, status: "review", address: "ул. Ауэзова, 140", lat: 54.8903, lng: 69.1495, createdAt: "2026-11-24", reportedBy: "Инспектор Петров", comment: "", aiDetected: true, brigade: "Бригада №2", dueDate: "2026-12-08", assignedAt: "2026-11-25" },
+  { id: 8, category: "pothole", severity: 5, status: "new", address: "ул. Мира, 2", lat: 54.8617, lng: 69.1802, createdAt: "2026-12-10", reportedBy: "Инспектор Ахметова", comment: "Несколько выбоин подряд на въезде во двор.", aiDetected: true },
+  { id: 9, category: "alligator", severity: 4, status: "in_progress", address: "ул. Жумабаева, 96", lat: 54.8806, lng: 69.1789, createdAt: "2026-11-29", reportedBy: "Инспектор Петров", comment: "", aiDetected: true, brigade: "Бригада №3", dueDate: "2026-12-12", assignedAt: "2026-11-30" },
+  { id: 10, category: "other", severity: 2, status: "closed", address: "ул. Победы, 41", lat: 54.8724, lng: 69.1925, createdAt: "2026-11-11", reportedBy: "Инспектор Ахметова", comment: "Люк ниже уровня покрытия.", aiDetected: false, brigade: "Бригада №2", dueDate: "2026-11-18", assignedAt: "2026-11-12", closedAt: "2026-11-17" },
+  { id: 11, category: "long_crack", severity: 3, status: "new", address: "ул. Сутюшева, 58", lat: 54.8857, lng: 69.1392, createdAt: "2026-12-07", reportedBy: "Инспектор Петров", comment: "", aiDetected: true },
+  { id: 12, category: "pothole", severity: 3, status: "review", address: "ул. Шажимбаева, 19", lat: 54.8641, lng: 69.1491, createdAt: "2026-11-28", reportedBy: "Инспектор Ахметова", comment: "Заделана, ждёт приёмки.", aiDetected: true, brigade: "Бригада №1", dueDate: "2026-12-06", assignedAt: "2026-11-29" },
 ];
