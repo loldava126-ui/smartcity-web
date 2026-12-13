@@ -49,4 +49,4 @@ src/
 
 ## Автор
 
-Author: [Student's full name], group ISUUS-25-XX
+Author: Arzumanyan Gevorg Gnelovich, group ISUUS-25-XX
