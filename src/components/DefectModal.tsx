@@ -36,8 +36,6 @@ export function DefectModal({ defect: d, isFavorite, onClose, onToggleFavorite, 
   return (
     <dialog
       ref={ref}
-      role="dialog"
-      aria-modal="true"
       aria-labelledby={titleId}
       // ignore a stale close event (React dev re-runs effects: close + showModal again)
       onClose={() => !ref.current?.open && onClose()}
