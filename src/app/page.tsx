@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
-import { RoadScene } from "@/components/RoadScene";
+import { RoadPhoto } from "@/components/RoadPhoto";
 import { RecentEvents, StatsOverview } from "@/components/HomeSections";
 import { DetectionBoxes, POTHOLE_DETECTIONS } from "@/components/DetectionBoxes";
 import { CITY, fmtDay, DEMO_TODAY } from "@/data/defects";
@@ -48,14 +48,14 @@ export default function HomePage() {
         </div>
         <figure>
           <div className="relative overflow-hidden rounded-2xl border border-white/15 shadow-[0_20px_50px_rgb(0_0_0/0.35)]">
-            <RoadScene
-              label="Рисунок: асфальтовая дорога с тремя выбоинами и трещинами, найденные ИИ выбоины обведены рамками"
+            <RoadPhoto
+              label="Фото: разбитая асфальтовая дорога с выбоинами и лужами, найденные ИИ выбоины обведены рамками"
               className="block aspect-[3/2] w-full"
             />
             <DetectionBoxes boxes={POTHOLE_DETECTIONS} />
           </div>
           <figcaption className="mt-2 text-sm text-white/80">
-            Пример разметки ИИ (демо)
+            Реальное фото с разметкой ИИ (демо)
           </figcaption>
         </figure>
       </section>

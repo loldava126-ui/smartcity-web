@@ -1,6 +1,6 @@
 import { CATEGORY_NAMES, SEVERITY_COLORS, fmtDay, isOverdue, type Defect } from "@/data/defects";
 import { OverdueBadge, SeverityBadge, StatusBadge } from "./Badges";
-import { DefectImage } from "./DefectIllustration";
+import { DefectImage } from "./DefectPhoto";
 import { Icon } from "./Icon";
 
 interface DefectCardProps {

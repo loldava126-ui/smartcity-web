@@ -7,12 +7,10 @@ import { CATEGORIES, CATEGORY_NAMES, CITY, SEVERITIES, SEVERITY_COLORS, SEVERITY
 import { btnGhost, btnPrimary, errorClass, fieldClass, labelClass } from "@/lib/ui";
 import { DetectionBoxes, POTHOLE_DETECTIONS, type Detection } from "./DetectionBoxes";
 import { Icon } from "./Icon";
-import { RoadScene } from "./RoadScene";
-
 
 interface Photo {
-  /** no url = the drawn RoadScene sample */
-  url?: string;
+  /** demo photo or blob: URL of the uploaded file */
+  url: string;
   alt: string;
   /** which simulated AI answer this photo gets */
   scenario: "found" | "not_found";
@@ -27,12 +25,12 @@ const SAMPLES: { id: string; label: string; photo: Photo }[] = [
   {
     id: "pothole",
     label: "Пример 1: выбоина",
-    photo: { alt: "Асфальт с несколькими выбоинами (рисунок)", scenario: "found" },
+    photo: { url: "/img/road.jpg", alt: "Разбитая асфальтовая дорога с выбоинами и лужами", scenario: "found" },
   },
   {
     id: "water",
     label: "Пример 2: просадка в воде",
-    photo: { url: "/samples/water.svg", alt: "Просадка у бордюра, полностью залитая водой (рисунок)", scenario: "not_found" },
+    photo: { url: "/img/samples/water.jpg", alt: "Просадка у бордюра, полностью залитая водой", scenario: "not_found" },
   },
 ];
 
@@ -118,7 +116,7 @@ export function NewDefectForm() {
       reportedBy: "Руководитель (демо)",
       comment: comment.trim(),
       aiDetected: !!ai?.found,
-      photoUrl: photo!.url, // the drawn sample has none: the card then shows the category illustration
+      photoUrl: photo!.url, // the chosen demo photo or the uploaded one becomes the defect photo
     });
     setPendingOpenId(id);
     router.push("/defects");
@@ -168,12 +166,8 @@ export function NewDefectForm() {
 
         {photo && (
           <figure className={`relative overflow-hidden rounded-card bg-navy-3 ${analyzing ? "scanning" : ""}`}>
-            {photo.url ? (
-              // eslint-disable-next-line @next/next/no-img-element -- preview of a blob: URL from the file input
-              <img src={photo.url} alt={photo.alt} className="block aspect-[3/2] w-full object-cover" />
-            ) : (
-              <RoadScene label={photo.alt} className="block aspect-[3/2] w-full" />
-            )}
+            {/* eslint-disable-next-line @next/next/no-img-element -- preview of a blob: URL from the file input or a demo photo */}
+            <img src={photo.url} alt={photo.alt} className="block aspect-[3/2] w-full object-cover" />
             {ai && <DetectionBoxes boxes={ai.boxes} />}
             <figcaption className="sr-only">
               {ai?.found ? `Найдено повреждений: ${ai.boxes.length}, выделены рамками` : "Предпросмотр фото"}

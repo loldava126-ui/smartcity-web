@@ -21,7 +21,7 @@ export interface Defect {
   dueDate?: string; // YYYY-MM-DD
   assignedAt?: string;
   closedAt?: string;
-  photoUrl?: string; // set for defects added on /new; seed data uses SVG illustrations
+  photoUrl?: string; // set for defects added on /new; seed data uses the category photos
 }
 
 export const CITY = { name: "Петропавловск", region: "Северо-Казахстанская область", center: [54.8753, 69.1628] as [number, number] };

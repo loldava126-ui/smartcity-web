@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BRIGADES, CATEGORY_NAMES, DEMO_TODAY, SEVERITY_NAMES, STATUS_NAMES, addDays, fmtDay, isOverdue, type Defect } from "@/data/defects";
 import { btnPrimary, errorClass, fieldClass, labelClass } from "@/lib/ui";
 import { OverdueBadge, SeverityBadge, StatusBadge } from "./Badges";
-import { DefectImage } from "./DefectIllustration";
+import { DefectImage } from "./DefectPhoto";
 import { Icon } from "./Icon";
 
 interface DefectModalProps {

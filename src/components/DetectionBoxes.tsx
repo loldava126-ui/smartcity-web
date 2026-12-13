@@ -8,11 +8,11 @@ export interface Detection {
   labelInside?: boolean;
 }
 
-// Simulated detections; RoadScene draws its potholes under these boxes.
+// Simulated detections; the boxes frame the potholes of the road photo (RoadPhoto).
 export const POTHOLE_DETECTIONS: Detection[] = [
-  { left: 29, top: 17, width: 30, height: 18, conf: 0.79 },
-  { left: 68, top: 36, width: 18, height: 9, conf: 0.72 },
-  { left: 46, top: 43, width: 54, height: 56, conf: 0.35, labelInside: true },
+  { left: 29, top: 16, width: 21, height: 15, conf: 0.91 },
+  { left: 15, top: 36, width: 18, height: 22, conf: 0.84 },
+  { left: 55, top: 58, width: 27, height: 26, conf: 0.77 },
 ];
 
 interface DetectionBoxesProps {
