@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
 import { RecentEvents, StatsOverview } from "@/components/HomeSections";
+import { DetectionBoxes, POTHOLE_DETECTIONS } from "@/components/DetectionBoxes";
 import { CITY, fmtDay, DEMO_TODAY } from "@/data/defects";
 import road from "../../public/img/road.jpg";
 
@@ -12,11 +13,6 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
   { icon: "map", title: "Всё на карте", text: "По цвету метки видно, что ремонтировать в первую очередь." },
 ];
 
-const BOXES = [
-  { left: 46, top: 43, width: 54, height: 56, label: "Выбоина · 35%" },
-  { left: 29, top: 17, width: 30, height: 18, label: "Выбоина · 79%" },
-  { left: 68, top: 36, width: 18, height: 9, label: "72%" },
-];
 
 export default function HomePage() {
   return (
@@ -51,27 +47,18 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <figure className="relative overflow-hidden rounded-2xl border border-white/15 shadow-[0_20px_50px_rgb(0_0_0/0.35)]">
-          <Image
-            src={road}
-            alt="Асфальтовая дорога с несколькими выбоинами, найденные ИИ повреждения обведены рамками"
-            className="aspect-[3/2] h-auto w-full object-cover"
-            sizes="(min-width: 80rem) 36rem, 100vw"
-            preload
-          />
-          {BOXES.map((b, i) => (
-            <span
-              key={i}
-              aria-hidden="true"
-              className="det-box absolute rounded border-2 border-gold shadow-[0_0_0_1px_rgb(0_0_0/0.4),0_0_16px_rgb(242_183_5/0.55)]"
-              style={{ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, height: `${b.height}%`, animationDelay: `${0.3 + i * 0.12}s` }}
-            >
-              <i className="absolute -top-5 -left-0.5 rounded-t rounded-br bg-gold px-1.5 py-px text-[0.6875rem] font-bold whitespace-nowrap text-[#1a1300] not-italic">
-                {b.label}
-              </i>
-            </span>
-          ))}
-          <figcaption className="absolute right-2 bottom-2 rounded-md bg-navy/85 px-2 py-1 text-xs font-semibold">
+        <figure>
+          <div className="relative overflow-hidden rounded-2xl border border-white/15 shadow-[0_20px_50px_rgb(0_0_0/0.35)]">
+            <Image
+              src={road}
+              alt="Асфальтовая дорога с несколькими выбоинами, найденные ИИ повреждения обведены рамками"
+              className="aspect-[3/2] h-auto w-full object-cover"
+              sizes="(min-width: 80rem) 36rem, 100vw"
+              preload
+            />
+            <DetectionBoxes boxes={POTHOLE_DETECTIONS} />
+          </div>
+          <figcaption className="mt-2 text-sm text-white/80">
             Пример разметки ИИ
           </figcaption>
         </figure>

@@ -18,6 +18,7 @@
   --sky: #00afca;
   --gold: #f2b705;
   --gold-strong: #b08300; /* gold outline/icon with 3:1 on white */
+  --on-gold: #1a1300; /* text on gold labels */
   --danger: #c8312b;
   --danger-soft: #fdecea;
   --ok: #176d3b;
@@ -66,6 +67,7 @@
   --color-sky: var(--sky);
   --color-gold: var(--gold);
   --color-gold-strong: var(--gold-strong);
+  --color-on-gold: var(--on-gold);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-ok: var(--ok);

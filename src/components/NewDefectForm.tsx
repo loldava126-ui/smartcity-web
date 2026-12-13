@@ -5,15 +5,9 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useDefects } from "@/context/DefectsContext";
 import { CATEGORIES, CATEGORY_NAMES, CITY, SEVERITIES, SEVERITY_COLORS, SEVERITY_NAMES, type Category, type Severity } from "@/data/defects";
 import { btnGhost, btnPrimary, errorClass, fieldClass, labelClass } from "@/lib/ui";
+import { DetectionBoxes, POTHOLE_DETECTIONS, type Detection } from "./DetectionBoxes";
 import { Icon } from "./Icon";
 
-interface Box {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-  conf: number;
-}
 
 interface Photo {
   url: string;
@@ -24,7 +18,7 @@ interface Photo {
 
 interface AiResult {
   found: boolean;
-  boxes: Box[];
+  boxes: Detection[];
 }
 
 const SAMPLES: { id: string; label: string; photo: Photo }[] = [
@@ -40,12 +34,6 @@ const SAMPLES: { id: string; label: string; photo: Photo }[] = [
   },
 ];
 
-// Simulated detections for sample 1 (same boxes as the original demo on this photo).
-const POTHOLE_BOXES: Box[] = [
-  { left: 29, top: 17, width: 30, height: 18, conf: 0.79 },
-  { left: 68, top: 36, width: 18, height: 9, conf: 0.72 },
-  { left: 46, top: 43, width: 54, height: 56, conf: 0.35 },
-];
 
 type Field = "photo" | "address" | "category" | "severity" | "comment";
 type Errors = Partial<Record<Field, string>>;
@@ -75,7 +63,7 @@ export function NewDefectForm() {
     timer.current = setTimeout(() => {
       setAnalyzing(false);
       if (p.scenario === "found") {
-        setAi({ found: true, boxes: POTHOLE_BOXES });
+        setAi({ found: true, boxes: POTHOLE_DETECTIONS });
         setCategory("pothole");
         setSeverity(5); // pothole (4) + big area (+1) + 3 detections (+1), capped at 5 — rule of the original backend
       } else {
@@ -180,17 +168,7 @@ export function NewDefectForm() {
           <figure className={`relative overflow-hidden rounded-card bg-navy-3 ${analyzing ? "scanning" : ""}`}>
             {/* eslint-disable-next-line @next/next/no-img-element -- preview of a blob: URL from the file input */}
             <img src={photo.url} alt={photo.alt} className="block aspect-[3/2] w-full object-cover" />
-            {ai?.boxes.map((b, i) => (
-              <span
-                key={i}
-                className="det-box absolute rounded border-2 border-gold shadow-[0_0_0_1px_rgb(0_0_0/0.45),0_0_18px_rgb(242_183_5/0.45)]"
-                style={{ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, height: `${b.height}%`, animationDelay: `${0.15 + i * 0.12}s` }}
-              >
-                <i className="absolute -top-5 -left-0.5 rounded-t rounded-br bg-gold px-1.5 py-px text-[0.6875rem] font-bold whitespace-nowrap text-[#1a1300] not-italic">
-                  Выбоина {Math.round(b.conf * 100)}%
-                </i>
-              </span>
-            ))}
+            {ai && <DetectionBoxes boxes={ai.boxes} />}
             <figcaption className="sr-only">
               {ai?.found ? `Найдено повреждений: ${ai.boxes.length}, выделены рамками` : "Предпросмотр фото"}
             </figcaption>
