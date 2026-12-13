@@ -70,7 +70,7 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-2">
           <Link
-            href="/defects"
+            href="/defects?fav=1"
             className="flex items-center gap-1.5 rounded-ctl border border-white/40 px-2.5 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-white/10"
             aria-label={`Список наблюдения: ${favorites.length}`}
             title="Список наблюдения"

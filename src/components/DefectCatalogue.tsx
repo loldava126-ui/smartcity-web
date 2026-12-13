@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useDefects } from "@/context/DefectsContext";
 import { CATEGORY_NAMES, type Defect } from "@/data/defects";
@@ -28,9 +29,19 @@ function applyFilters(all: Defect[], f: FilterState, favorites: number[]): Defec
   return items.sort(sorters[f.sort]);
 }
 
-export function DefectCatalogue() {
+/** Reads ?fav=1 (header watch-list link); the key remounts the catalogue when the link is used again. */
+export function DefectCatalogueFromUrl() {
+  const onlyFavorites = useSearchParams().get("fav") === "1";
+  return <DefectCatalogue key={String(onlyFavorites)} onlyFavorites={onlyFavorites} />;
+}
+
+interface DefectCatalogueProps {
+  onlyFavorites?: boolean;
+}
+
+export function DefectCatalogue({ onlyFavorites = false }: DefectCatalogueProps) {
   const { defects, favorites, toggleFavorite, assignBrigade, pendingOpenId, setPendingOpenId } = useDefects();
-  const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
+  const [filters, setFilters] = useState<FilterState>({ ...EMPTY_FILTERS, onlyFavorites });
   // a defect just created on /new opens right away
   const [openId, setOpenId] = useState<number | null>(pendingOpenId);
 
