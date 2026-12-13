@@ -15,8 +15,8 @@ export function MapSection() {
   const sorted = [...defects].sort((a, b) => b.severity - a.severity || b.id - a.id);
 
   return (
-    <div className="relative -mt-14 grid gap-4 lg:grid-cols-[1fr_22rem]">
-      <section aria-labelledby="map-title" className="grid gap-3 rounded-card border border-line bg-surface p-3 shadow-card">
+    <div className="relative -mt-14 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <section aria-labelledby="map-title" className="grid min-w-0 grid-cols-1 gap-3 rounded-card border border-line bg-surface p-3 shadow-card">
         <h2 id="map-title" className="sr-only">
           Карта
         </h2>
@@ -39,11 +39,11 @@ export function MapSection() {
         </div>
       </section>
 
-      <section aria-labelledby="list-title" className="rounded-card border border-line bg-surface p-4 shadow-card">
+      <section aria-labelledby="list-title" className="min-w-0 rounded-card border border-line bg-surface p-4 shadow-card">
         <h2 id="list-title" className="mb-3">
           Объекты на карте ({defects.length})
         </h2>
-        <ul className="grid max-h-[34rem] gap-1 overflow-y-auto">
+        <ul className="grid max-h-[34rem] grid-cols-1 gap-1 overflow-y-auto">
           {sorted.map((d) => (
             <li key={d.id} className="flex items-center gap-3 rounded-ctl p-2 text-sm transition-colors hover:bg-surface-2">
               <SeverityBadge severity={d.severity} />

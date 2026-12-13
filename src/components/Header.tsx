@@ -37,7 +37,7 @@ export function Header() {
           </span>
           <span className="leading-tight">
             <b className="block text-[1.0625rem]">SmartCity.AI</b>
-            <small className="hidden text-xs text-white/70 md:block">Петропавловск · мониторинг дорог</small>
+            <small className="hidden text-xs text-white/70 lg:block">Петропавловск · мониторинг дорог</small>
           </span>
         </Link>
 

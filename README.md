@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartCity.AI — мониторинг дорожных дефектов
 
-## Getting Started
+Учебный проект по веб-дизайну: фронтенд-версия хакатон-проекта SmartCity.AI, переписанная на Next.js App Router + TypeScript + Tailwind CSS.
 
-First, run the development server:
+**Демо:** https://smartcity-web.vercel.app
+
+## Назначение
+
+Система помогает дорожной службе Петропавловска (Северо-Казахстанская область) провести дефект дороги от фотографии до назначенного ремонта: фото → анализ ИИ (тип и серьёзность 1–5) → назначение бригады и срока → все дефекты на карте.
+
+## Возможности
+
+- **Обзор** (`/`): счётчики по статусам и просроченным дефектам, «Как это работает», последние события.
+- **Каталог** (`/defects`): поиск, фильтры по категории, статусу и серьёзности, сортировка, сетка карточек, пустое состояние; модальное окно с формой «Назначить бригаду + срок»; список наблюдения со счётчиком в шапке.
+- **Новый дефект** (`/new`): загрузка фото с предпросмотром и два демо-примера. Пример «выбоина»: ИИ находит выбоины и обводит их рамками. Пример «просадка в воде» и любое загруженное фото: «ИИ: дефекты не распознаны», тип и серьёзность выбирает человек. Валидация с доступными сообщениями об ошибках.
+- **Карта** (`/map`): Leaflet + OpenStreetMap, цвет метки — серьёзность, легенда и список объектов рядом с картой.
+
+> **Анализ ИИ в этой версии имитируется.** Ответ зависит от выбранного примера, а не от реальной модели. В полной версии проекта работает бэкенд на FastAPI и две модели YOLOv8.
+
+Все дефекты на сайте — демо-данные (`src/data/defects.ts`), а не реальные записи городских служб. Состояние хранится в памяти (React context) и сбрасывается при перезагрузке страницы.
+
+## Технологии
+
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4 (тема построена на CSS custom properties из `src/app/globals.css`)
+- Leaflet + react-leaflet (загружается только в браузере через `next/dynamic`)
+- Шрифт Golos Text через `next/font`
+
+## Локальный запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production-сборка
+npm run start    # запуск собранной версии
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Структура
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/            # маршруты: /, /defects, /new, /map, общий layout, globals.css
+  components/     # Header, Footer, DefectCard, DefectFilters, DefectModal, ...
+  context/        # DefectsContext: дефекты и список наблюдения
+  data/           # типизированные демо-данные (interface Defect)
+  lib/            # общие классы Tailwind для полей и кнопок
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Автор
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Author: [Student's full name], group ISUUS-25-XX

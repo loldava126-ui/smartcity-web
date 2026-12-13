@@ -63,12 +63,14 @@ export function NewDefectForm() {
   const [errors, setErrors] = useState<Errors>({});
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  const clearErr = (f: Field) => setErrors((e) => ({ ...e, [f]: undefined }));
+
   const analyze = (p: Photo) => {
     clearTimeout(timer.current);
     setPhoto(p);
     setAi(null);
     setAnalyzing(true);
-    setErrors((e) => ({ ...e, photo: undefined }));
+    setErrors({});
     // Demo: the answer is decided by the chosen photo, not by a real model.
     timer.current = setTimeout(() => {
       setAnalyzing(false);
@@ -237,7 +239,10 @@ export function NewDefectForm() {
             type="text"
             autoComplete="off"
             value={address}
-            onChange={(e) => setAddress(e.target.value)}
+            onChange={(e) => {
+              setAddress(e.target.value);
+              clearErr("address");
+            }}
             placeholder="Например: ул. Конституции Казахстана, 28"
             className={fieldClass}
             {...a11y("address")}
@@ -249,7 +254,10 @@ export function NewDefectForm() {
           <label htmlFor="category" className={labelClass}>
             Категория
           </label>
-          <select id="category" value={category} onChange={(e) => setCategory(e.target.value as Category | "")} className={fieldClass} {...a11y("category")}>
+          <select id="category" value={category} onChange={(e) => {
+              setCategory(e.target.value as Category | "");
+              clearErr("category");
+            }} className={fieldClass} {...a11y("category")}>
             <option value="">— выберите —</option>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -273,7 +281,10 @@ export function NewDefectForm() {
                   name="severity"
                   value={n}
                   checked={severity === n}
-                  onChange={() => setSeverity(n)}
+                  onChange={() => {
+                    setSeverity(n);
+                    clearErr("severity");
+                  }}
                   className="peer sr-only"
                   aria-describedby={errors.severity ? "severity-err" : undefined}
                   {...(i === 0 ? { "data-field": "severity" } : {})}
@@ -301,7 +312,10 @@ export function NewDefectForm() {
             rows={3}
             maxLength={2000}
             value={comment}
-            onChange={(e) => setComment(e.target.value)}
+            onChange={(e) => {
+              setComment(e.target.value);
+              clearErr("comment");
+            }}
             placeholder="Например: глубина около 10 см, правая полоса"
             className={`${fieldClass} resize-y`}
             {...a11y("comment")}
