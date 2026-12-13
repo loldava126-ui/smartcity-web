@@ -77,7 +77,7 @@ export function DefectCatalogue({ onlyFavorites = false }: DefectCatalogueProps)
           </div>
         ) : (
           <div className="grid justify-items-center gap-2 rounded-card border border-line bg-surface px-4 py-12 text-center text-muted shadow-card">
-            <Icon name="inbox" size={44} className="text-[#8a99ab]" />
+            <Icon name="inbox" size={44} className="text-muted-icon" />
             <p className="font-semibold text-ink">Ничего не найдено</p>
             <p>Измените запрос или сбросьте фильтры.</p>
             <button

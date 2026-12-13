@@ -134,7 +134,7 @@ export function NewDefectForm() {
     <form onSubmit={submit} noValidate className="relative -mt-14 grid gap-5 lg:grid-cols-2" aria-label="Новый дефект">
       <section aria-labelledby="photo-title" className="grid content-start gap-4 rounded-card border border-line bg-surface p-4 shadow-card md:p-5">
         <h2 id="photo-title">1. Фото и анализ ИИ</h2>
-        <p className="flex gap-2 rounded-ctl border border-[#f3d9a8] bg-warn-soft p-3 text-sm text-warn">
+        <p className="flex gap-2 rounded-ctl border border-warn-line bg-warn-soft p-3 text-sm text-warn">
           <Icon name="alert" size={18} className="mt-0.5" />
           <span>
             <b>Демо-режим:</b> анализ имитируется; в полной версии работает YOLOv8 на сервере.
@@ -177,7 +177,7 @@ export function NewDefectForm() {
 
         <div role="status" aria-live="polite">
           {analyzing && (
-            <p className="flex items-start gap-3 rounded-card border border-[#c6dbf2] bg-primary-soft p-3.5">
+            <p className="flex items-start gap-3 rounded-card border border-primary-line bg-primary-soft p-3.5">
               <span className="mt-0.5 size-5 shrink-0 animate-spin rounded-full border-2 border-primary border-r-transparent" aria-hidden="true" />
               <span>
                 <b className="block">ИИ сканирует фото…</b>Поиск выбоин, трещин и других повреждений
@@ -185,7 +185,7 @@ export function NewDefectForm() {
             </p>
           )}
           {ai?.found && (
-            <p className="flex items-start gap-3 rounded-card border border-[#c6dbf2] bg-primary-soft p-3.5">
+            <p className="flex items-start gap-3 rounded-card border border-primary-line bg-primary-soft p-3.5">
               <Icon name="ai" className="mt-0.5 text-primary" />
               <span>
                 <b className="block">ИИ обнаружил повреждений: {ai.boxes.length}</b>
@@ -194,7 +194,7 @@ export function NewDefectForm() {
             </p>
           )}
           {ai && !ai.found && (
-            <p className="flex items-start gap-3 rounded-card border border-[#f3d9a8] bg-warn-soft p-3.5 text-warn">
+            <p className="flex items-start gap-3 rounded-card border border-warn-line bg-warn-soft p-3.5 text-warn">
               <Icon name="alert" className="mt-0.5" />
               <span>
                 <b className="block">ИИ: дефекты не распознаны</b>
@@ -270,7 +270,7 @@ export function NewDefectForm() {
                 <label
                   htmlFor={`sev-${n}`}
                   className="block cursor-pointer rounded-ctl border border-line-strong bg-white py-2.5 text-center font-bold transition peer-checked:border-transparent peer-checked:bg-[var(--c)] peer-checked:shadow-md peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary hover:-translate-y-0.5 hover:border-primary"
-                  style={{ ["--c" as string]: SEVERITY_COLORS[n], color: severity === n && n === 5 ? "#fff" : undefined }}
+                  style={{ ["--c" as string]: SEVERITY_COLORS[n], color: severity === n && n === 5 ? "var(--surface)" : undefined }}
                 >
                   {n}
                   <span className="sr-only"> — {SEVERITY_NAMES[n]}</span>

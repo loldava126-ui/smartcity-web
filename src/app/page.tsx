@@ -35,7 +35,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/new"
-              className="inline-flex min-h-12 items-center gap-2 rounded-ctl bg-white px-5 font-semibold text-navy no-underline transition hover:bg-[#eaf3ff] hover:shadow-lg"
+              className="inline-flex min-h-12 items-center gap-2 rounded-ctl bg-white px-5 font-semibold text-navy no-underline transition hover:bg-primary-tint hover:shadow-lg"
             >
               <Icon name="camera" /> Зафиксировать дефект
             </Link>

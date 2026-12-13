@@ -16,7 +16,7 @@ export function StatCard({ label, value, icon, color, alert = false }: StatCardP
       style={{ ["--c" as string]: color }}
     >
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[3px] bg-[var(--c)]" />
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--c)_12%,#fff)] text-[var(--c)] md:size-11">
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--c)_12%,var(--surface))] text-[var(--c)] md:size-11">
         <Icon name={icon} />
       </span>
       <div className="flex min-w-0 flex-col">

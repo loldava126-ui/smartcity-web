@@ -101,10 +101,10 @@ export function DefectModal({ defect: d, isFavorite, onClose, onToggleFavorite, 
               onClick={() => onToggleFavorite(d.id)}
               aria-pressed={isFavorite}
               className={`inline-flex min-h-11 items-center justify-center gap-2 justify-self-start rounded-ctl border px-4 font-semibold transition hover:bg-gold/15 ${
-                isFavorite ? "border-gold-strong bg-gold/15 text-[#7a5a00]" : "border-line-strong text-ink"
+                isFavorite ? "border-gold-strong bg-gold/15 text-gold-ink" : "border-line-strong text-ink"
               }`}
             >
-              <Icon name="star" filled={isFavorite} className="text-[#b08300]" />
+              <Icon name="star" filled={isFavorite} className="text-gold-strong" />
               {isFavorite ? "В списке наблюдения" : "Добавить в наблюдение"}
             </button>
           </div>

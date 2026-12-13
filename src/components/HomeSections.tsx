@@ -71,7 +71,7 @@ export function RecentEvents() {
         {events.slice(0, 7).map((e) => (
           <li key={e.key} className="flex items-start gap-3 rounded-ctl p-2 text-sm transition-colors hover:bg-surface-2">
             <span
-              className="grid size-8 shrink-0 place-items-center rounded-[0.55rem] bg-[color-mix(in_srgb,var(--c)_12%,#fff)] text-[var(--c)]"
+              className="grid size-8 shrink-0 place-items-center rounded-[0.55rem] bg-[color-mix(in_srgb,var(--c)_12%,var(--surface))] text-[var(--c)]"
               style={{ ["--c" as string]: e.color }}
             >
               <Icon name={e.icon} size={16} />

@@ -32,7 +32,7 @@ export function Header() {
           className="flex min-w-0 items-center gap-3 rounded-ctl text-white no-underline"
           onClick={() => setOpen(false)}
         >
-          <span className="grid size-10 place-items-center rounded-[0.7rem] bg-gradient-to-br from-sky to-[#0b6fb3] shadow-[0_4px_14px_rgb(0_175_202/0.35)]">
+          <span className="grid size-10 place-items-center rounded-[0.7rem] bg-gradient-to-br from-sky to-sky-deep shadow-[0_4px_14px_rgb(0_175_202/0.35)]">
             <Icon name="road" size={22} />
           </span>
           <span className="leading-tight">

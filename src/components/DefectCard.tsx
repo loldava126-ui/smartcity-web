@@ -40,7 +40,7 @@ export function DefectCard({ defect: d, isFavorite, onOpen, onToggleFavorite }: 
             aria-label={`${isFavorite ? "Убрать из наблюдения" : "В наблюдение"}: дефект №${d.id}`}
             title={isFavorite ? "Убрать из наблюдения" : "Добавить в наблюдение"}
             className={`grid size-10 shrink-0 place-items-center rounded-ctl border transition hover:bg-gold/15 ${
-              isFavorite ? "border-gold-strong bg-gold/15 text-[#7a5a00]" : "border-line-strong text-muted"
+              isFavorite ? "border-gold-strong bg-gold/15 text-gold-ink" : "border-line-strong text-muted"
             }`}
           >
             <Icon name="star" filled={isFavorite} />
