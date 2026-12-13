@@ -32,7 +32,7 @@ export function MapSection() {
         </h2>
         <div
           ref={mapBox}
-          className="isolate h-[60vh] min-h-80 overflow-hidden rounded-ctl md:h-[34rem]"
+          className="isolate scroll-mt-24 h-[60vh] min-h-80 overflow-hidden rounded-ctl md:h-[34rem]"
           role="region"
           aria-label="Интерактивная карта дефектов (тот же список — рядом)"
         >
