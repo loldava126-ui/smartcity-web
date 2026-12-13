@@ -1,15 +1,38 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
+import type { CircleMarker as LeafletCircleMarker } from "leaflet";
+import { useEffect, useRef, type RefObject } from "react";
+import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from "react-leaflet";
 import { CATEGORY_NAMES, CITY, SEVERITY_COLORS, STATUS_NAMES, type Defect } from "@/data/defects";
+
+/** Ask the map to show one defect; `n` changes on every request so the same row works twice. */
+export interface FocusRequest {
+  id: number;
+  n: number;
+}
 
 interface DefectsMapProps {
   defects: Defect[];
+  focus: FocusRequest | null;
+}
+
+type MarkerMap = RefObject<Record<number, LeafletCircleMarker | null>>;
+
+function FlyToMarker({ focus, markers }: { focus: FocusRequest | null; markers: MarkerMap }) {
+  const map = useMap();
+  useEffect(() => {
+    const marker = focus && markers.current[focus.id];
+    if (!marker) return;
+    map.flyTo(marker.getLatLng(), 16, { duration: 0.6 });
+    map.once("moveend", () => marker.openPopup());
+  }, [focus, map, markers]);
+  return null;
 }
 
 /** Leaflet map; loaded only in the browser through next/dynamic (Leaflet needs window). */
-export default function DefectsMap({ defects }: DefectsMapProps) {
+export default function DefectsMap({ defects, focus }: DefectsMapProps) {
+  const markers = useRef<Record<number, LeafletCircleMarker | null>>({});
   return (
     <MapContainer center={CITY.center} zoom={13} scrollWheelZoom={false} className="size-full">
       <TileLayer
@@ -20,6 +43,9 @@ export default function DefectsMap({ defects }: DefectsMapProps) {
       {defects.map((d) => (
         <CircleMarker
           key={d.id}
+          ref={(m) => {
+            markers.current[d.id] = m;
+          }}
           center={[d.lat, d.lng]}
           radius={d.severity >= 4 ? 11 : 9}
           pathOptions={{ color: "#fff", weight: 3, fillColor: SEVERITY_COLORS[d.severity], fillOpacity: d.status === "closed" ? 0.45 : 0.95 }}
@@ -35,6 +61,7 @@ export default function DefectsMap({ defects }: DefectsMapProps) {
           </Popup>
         </CircleMarker>
       ))}
+      <FlyToMarker focus={focus} markers={markers} />
     </MapContainer>
   );
 }
