@@ -3,7 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import type { CircleMarker as LeafletCircleMarker } from "leaflet";
 import { useEffect, useRef, type RefObject } from "react";
-import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from "react-leaflet";
+import { CircleMarker, MapContainer, Popup, TileLayer, useMap, ZoomControl } from "react-leaflet";
 import { CATEGORY_NAMES, CITY, SEVERITY_COLORS, STATUS_NAMES, type Defect } from "@/data/defects";
 
 /** Ask the map to show one defect; `n` changes on every request so the same row works twice. */
@@ -34,7 +34,8 @@ function FlyToMarker({ focus, markers }: { focus: FocusRequest | null; markers: 
 export default function DefectsMap({ defects, focus }: DefectsMapProps) {
   const markers = useRef<Record<number, LeafletCircleMarker | null>>({});
   return (
-    <MapContainer center={CITY.center} zoom={13} scrollWheelZoom={false} className="size-full">
+    <MapContainer center={CITY.center} zoom={13} scrollWheelZoom={false} zoomControl={false} className="size-full">
+      <ZoomControl position="topleft" zoomInTitle="Приблизить" zoomOutTitle="Отдалить" />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">участники OpenStreetMap</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
