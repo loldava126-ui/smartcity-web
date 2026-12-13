@@ -7,10 +7,12 @@ import { CATEGORIES, CATEGORY_NAMES, CITY, SEVERITIES, SEVERITY_COLORS, SEVERITY
 import { btnGhost, btnPrimary, errorClass, fieldClass, labelClass } from "@/lib/ui";
 import { DetectionBoxes, POTHOLE_DETECTIONS, type Detection } from "./DetectionBoxes";
 import { Icon } from "./Icon";
+import { RoadScene } from "./RoadScene";
 
 
 interface Photo {
-  url: string;
+  /** no url = the drawn RoadScene sample */
+  url?: string;
   alt: string;
   /** which simulated AI answer this photo gets */
   scenario: "found" | "not_found";
@@ -25,7 +27,7 @@ const SAMPLES: { id: string; label: string; photo: Photo }[] = [
   {
     id: "pothole",
     label: "Пример 1: выбоина",
-    photo: { url: "/img/road.jpg", alt: "Асфальт с несколькими выбоинами", scenario: "found" },
+    photo: { alt: "Асфальт с несколькими выбоинами (рисунок)", scenario: "found" },
   },
   {
     id: "water",
@@ -116,7 +118,7 @@ export function NewDefectForm() {
       reportedBy: "Руководитель (демо)",
       comment: comment.trim(),
       aiDetected: !!ai?.found,
-      photoUrl: photo!.url,
+      photoUrl: photo!.url, // the drawn sample has none: the card then shows the category illustration
     });
     setPendingOpenId(id);
     router.push("/defects");
@@ -166,8 +168,12 @@ export function NewDefectForm() {
 
         {photo && (
           <figure className={`relative overflow-hidden rounded-card bg-navy-3 ${analyzing ? "scanning" : ""}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- preview of a blob: URL from the file input */}
-            <img src={photo.url} alt={photo.alt} className="block aspect-[3/2] w-full object-cover" />
+            {photo.url ? (
+              // eslint-disable-next-line @next/next/no-img-element -- preview of a blob: URL from the file input
+              <img src={photo.url} alt={photo.alt} className="block aspect-[3/2] w-full object-cover" />
+            ) : (
+              <RoadScene label={photo.alt} className="block aspect-[3/2] w-full" />
+            )}
             {ai && <DetectionBoxes boxes={ai.boxes} />}
             <figcaption className="sr-only">
               {ai?.found ? `Найдено повреждений: ${ai.boxes.length}, выделены рамками` : "Предпросмотр фото"}

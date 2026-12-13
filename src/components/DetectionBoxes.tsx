@@ -8,7 +8,7 @@ export interface Detection {
   labelInside?: boolean;
 }
 
-// Simulated detections on road.jpg (same boxes as the original SmartCity.AI demo).
+// Simulated detections; RoadScene draws its potholes under these boxes.
 export const POTHOLE_DETECTIONS: Detection[] = [
   { left: 29, top: 17, width: 30, height: 18, conf: 0.79 },
   { left: 68, top: 36, width: 18, height: 9, conf: 0.72 },

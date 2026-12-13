@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
+import { RoadScene } from "@/components/RoadScene";
 import { RecentEvents, StatsOverview } from "@/components/HomeSections";
 import { DetectionBoxes, POTHOLE_DETECTIONS } from "@/components/DetectionBoxes";
 import { CITY, fmtDay, DEMO_TODAY } from "@/data/defects";
-import road from "../../public/img/road.jpg";
 
 const STEPS: { icon: IconName; title: string; text: string }[] = [
   { icon: "camera", title: "Фото дефекта", text: "Инспектор фотографирует повреждение дороги на месте." },
@@ -49,12 +48,9 @@ export default function HomePage() {
         </div>
         <figure>
           <div className="relative overflow-hidden rounded-2xl border border-white/15 shadow-[0_20px_50px_rgb(0_0_0/0.35)]">
-            <Image
-              src={road}
-              alt="Асфальтовая дорога с несколькими выбоинами, найденные ИИ повреждения обведены рамками"
-              className="aspect-[3/2] h-auto w-full object-cover"
-              sizes="(min-width: 80rem) 36rem, 100vw"
-              preload
+            <RoadScene
+              label="Рисунок: асфальтовая дорога с тремя выбоинами и трещинами, найденные ИИ выбоины обведены рамками"
+              className="block aspect-[3/2] w-full"
             />
             <DetectionBoxes boxes={POTHOLE_DETECTIONS} />
           </div>
