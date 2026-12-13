@@ -8,7 +8,7 @@ import road from "../../public/img/road.jpg";
 
 const STEPS: { icon: IconName; title: string; text: string }[] = [
   { icon: "camera", title: "Фото дефекта", text: "Инспектор фотографирует повреждение дороги на месте." },
-  { icon: "ai", title: "Анализ ИИ", text: "Нейросеть находит выбоины и трещины, определяет тип и серьёзность 1–5." },
+  { icon: "ai", title: "Анализ ИИ", text: "В полной версии нейросеть находит выбоины и трещины и оценивает серьёзность 1–5; здесь анализ имитируется." },
   { icon: "tasks", title: "Назначение бригады", text: "Руководитель назначает бригаду и срок, система следит за просрочкой." },
   { icon: "map", title: "Всё на карте", text: "По цвету метки видно, что ремонтировать в первую очередь." },
 ];
@@ -59,7 +59,7 @@ export default function HomePage() {
             <DetectionBoxes boxes={POTHOLE_DETECTIONS} />
           </div>
           <figcaption className="mt-2 text-sm text-white/80">
-            Пример разметки ИИ
+            Пример разметки ИИ (демо)
           </figcaption>
         </figure>
       </section>
