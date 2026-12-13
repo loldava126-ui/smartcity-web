@@ -27,12 +27,12 @@ export function DefectCard({ defect: d, isFavorite, onOpen, onToggleFavorite }: 
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <SeverityBadge severity={d.severity} />
-            <span>
+            <h3>
               {title} <span className="text-sm font-normal text-muted">№{d.id}</span>
-            </span>
-          </h3>
+            </h3>
+          </div>
           <button
             type="button"
             onClick={() => onToggleFavorite(d.id)}
